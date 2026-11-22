@@ -295,6 +295,20 @@ const statements = [
     "createdAt" timestamptz NOT NULL DEFAULT now(),
     "updatedAt" timestamptz NOT NULL DEFAULT now()
   )`,
+  `CREATE TABLE IF NOT EXISTS "sales_record" (
+    "id" text PRIMARY KEY,
+    "userId" text NOT NULL,
+    "clientId" text NOT NULL DEFAULT '',
+    "isDemo" boolean NOT NULL DEFAULT false,
+    "saleDate" text NOT NULL,
+    "counterparty" text NOT NULL,
+    "reference" text NOT NULL DEFAULT '',
+    "amountRwf" integer NOT NULL,
+    "vatRwf" integer NOT NULL DEFAULT 0,
+    "currency" text NOT NULL DEFAULT 'RWF',
+    "createdAt" timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE INDEX IF NOT EXISTS "sales_record_client_date_idx" ON "sales_record" ("clientId", "saleDate")`,
   `CREATE TABLE IF NOT EXISTS "app_setting" (
     "key" text PRIMARY KEY,
     "value" text NOT NULL,

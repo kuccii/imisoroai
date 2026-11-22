@@ -174,6 +174,20 @@ export const fiscalSubmission = pgTable('fiscal_submission', {
   updatedAt: timestamp('updatedAt', { withTimezone: true }).notNull().defaultNow(),
 })
 
+export const salesRecord = pgTable('sales_record', {
+  id: text('id').primaryKey(),
+  userId: text('userId').notNull(),
+  clientId: text('clientId').notNull().default(''),
+  isDemo: boolean('isDemo').notNull().default(false),
+  saleDate: text('saleDate').notNull(),
+  counterparty: text('counterparty').notNull(),
+  reference: text('reference').notNull().default(''),
+  amountRwf: integer('amountRwf').notNull(),
+  vatRwf: integer('vatRwf').notNull().default(0),
+  currency: text('currency').notNull().default('RWF'),
+  createdAt: timestamp('createdAt', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const businessTransaction = pgTable('business_transaction', {
   id: text('id').primaryKey(),
   userId: text('userId').notNull(),
